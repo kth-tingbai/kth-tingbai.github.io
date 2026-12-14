@@ -67,6 +67,13 @@
   $(window).on('scroll', function() {
     var cur_pos = $(this).scrollTop() + 10;
 
+    // Funding may be shorter than the viewport, so its heading cannot reach the top.
+    if ($(this).scrollTop() + $(this).height() >= $(document).height() - 1) {
+      main_nav.find('li').removeClass('active');
+      main_nav.find('a[href="#funding"]').parent('li').addClass('active');
+      return;
+    }
+
     nav_sections.each(function() {
       var top = $(this).offset().top,
         bottom = top + $(this).outerHeight();
