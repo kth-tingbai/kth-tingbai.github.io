@@ -173,6 +173,20 @@ h1, h2, h3, h4, h5, h6 {
   color: #149ddd;
 }
 
+/* Keep the last menu entry above the fixed desktop footer. */
+@media (min-width: 1200px) {
+  #header { padding-bottom: 86px; }
+}
+
+@media (max-height: 810px) {
+  .nav-menu { padding-top: 16px; }
+  .nav-menu a { padding-block: 9px; margin-bottom: 2px; }
+}
+
+@media (max-height: 690px) and (min-width: 1200px) {
+  .nav-menu a { padding-block: 6px; }
+}
+
 /* Mobile Navigation */
 .mobile-nav-toggle {
   position: fixed;
@@ -930,6 +944,63 @@ section {
   100% {
     transform: rotate(360deg);
   }
+}
+
+/*--------------------------------------------------------------
+# Funding
+--------------------------------------------------------------*/
+#funding .section-title {
+  padding-bottom: 0;
+}
+
+.funding-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.0625rem;
+  color: #272829;
+}
+
+.funding-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 5px 32px;
+  position: relative;
+  padding: 18px 0 18px 24px;
+  line-height: 1.6;
+}
+
+.funding-list li + li {
+  border-top: 1px solid #dce5f0;
+}
+
+.funding-list li > span:first-child {
+  text-wrap: pretty;
+}
+
+.funding-list li::before {
+  content: "";
+  position: absolute;
+  top: calc(18px + .55em);
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border: solid #149ddd;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.funding-period {
+  color: #173b6c;
+  font-size: .95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .funding-list li { grid-template-columns: 1fr; }
 }
 
 /*--------------------------------------------------------------
